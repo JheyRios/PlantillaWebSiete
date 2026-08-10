@@ -1,0 +1,182 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plantilla para Aplicaciones IEB</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <link rel="icon" href="~/favicon.ico">
+
+        <!-- Add local styles, mostly for plugins css file -->
+        @if (IsSectionDefined("Styles"))
+        {@RenderSection("Styles", required: false)}
+
+        <environment names="Development">
+            <link rel="stylesheet" href="~/lib/bootstrap-5.3.1-dist/css/bootstrap.css">
+            <link href="~/fonts/fontawesome-free-6.4.2-web/css/fontawesome.css" rel="stylesheet">
+            <link href="~/fonts/fontawesome-free-6.4.2-web/css/brands.css" rel="stylesheet">
+            <link href="~/fonts/fontawesome-free-6.4.2-web/css/solid.css" rel="stylesheet">
+            <link rel="stylesheet" href="~/css/animate.css" />
+            <link rel="stylesheet" href="~/lib/dataTables/datatables.min.css" />
+            <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+            <link rel="stylesheet" href="~/css/IEBPlantilla.css" />
+            <script src="~/lib/sweetalert2/sweetalert2.all.js"></script>
+
+        </environment>
+        <environment names="Staging,Production">
+            <link rel="stylesheet" href="~/lib/bootstrap-5.3.1-dist/css/bootstrap.min.css" />
+            <link rel="stylesheet" href="~/fonts/fontawesome-free-6.4.2-web/css/fontawesome.min.css" />
+            <link rel="stylesheet" href="~/fonts/fontawesome-free-6.4.2-web/css/brands.min.css" />
+            <link rel="stylesheet" href="~/fonts/fontawesome-free-6.4.2-web/css/solid.min.css" />
+            <link rel="stylesheet" href="~/css/animate.css" />
+            <link rel="stylesheet" href="~/lib/dataTables/datatables.min.css" />
+            <link rel="stylesheet" href="~/css/style.css" asp-append-version="true" />
+            <link rel="stylesheet" href="~/css/IEBPlantilla.css" />
+            <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+
+        </environment>
+
+        <style>
+                /*  .fa {
+                font-size: 20px;
+            }*/
+
+                /* OVERRIDE: LOS LABELS DE LOS FORM-GROUP VAN EN NEGRITA */
+                .form-group label {
+                    font-weight: bolder !important;
+                }
+
+                /* OVERRIDE: AUMENTAR UN POCO EL TAMAÑO DEL SMALL */
+                .small {
+                    font-size: 95% !important;
+                }
+
+                /* OVERRIDE: NUEVO PADDING DEL TÍTULO DE CADA PÁGINA */
+                .page-heading {
+                    padding: 0 10px 0px 10px !important;
+                }
+                    /* OVERRIDE: LOS H2 VAN EN NEGRITA */
+                    .page-heading h2 {
+                        font-weight: bolder !important;
+                    }
+
+                /* OVERRIDE: ERRORES EN EL BROWSER CON TEXTO ROJO */
+                .field-validation-error {
+                    color: rgb(244, 0, 14) !important;
+                }
+
+                /* LAS TABLAS EN INSPINIA, TIENEN BORDE SUPERIOR, EL NUESTRO ES BORDE INFERIOR*/
+                table td {
+                    border-top: 0px solid transparent !important;
+                    border-bottom: 1px solid #e7eaec !important;
+                }
+
+                /*  LA INTEGRACIÓN DATATABLES-BOOSTRAP CREA LA BARRA DE FILTROS Y BOTONES A LA DERECHA Y CON OVERLAPPING
+                ESTE CÓDIGO ALINEA LOS FILTROS A LA IZQUIERDA, LOS BOTONES A LA DERECHA
+            */
+                .dataTables_wrapper {
+                    display: block !important;
+                }
+
+                    .dataTables_wrapper .dataTables_filter label {
+                        display: block !important;
+                    }
+                /*Quitar la linea de los HREF*/
+
+                a {
+                    text-decoration:none !important;
+                }
+        </style>
+        <!--PARA PODER USAR SWEET ALERT
+        Tienes que buscar la documentacion en https://sweetalert2.github.io/#examples
+        -->
+    
+        <!--
+            PARA USAR LOS ICONOS DEL NUEVO FONTAWESOME
+            https://fontawesome.com/search?o=r&m=free
+            Tienes que usar los que no tengan la etiqueta "pro", no puedes usar variaciones de un icono ya que requiere el pro
+            Usar solo iconos que aparezcan en la version free, si intentas usar otro el icono no aparecera
+        -->
+</head>
+
+<body class="fixed-nav">
+
+
+    <!-- Wrapper-->
+    <div id="wrapper" class="@Html.PageClass()">
+
+        <!-- Navigation -->
+        <partial name="_Navigation" />
+
+        <!-- Page wraper -->
+        <div id="page-wrapper" class="gray-bg @ViewBag.SpecialClass">
+
+            <!-- Top Navbar -->
+            <partial name="_TopNavbar" />
+
+            <!-- Main view  -->
+            @RenderBody()
+
+            <!-- Footer -->
+            <partial name="_Footer" />
+
+        </div>
+        <!-- End page wrapper-->
+
+    </div>
+    <!-- End wrapper-->
+
+    <environment names="Development">
+        <script src="~/lib/jquery/dist/jquery.js"></script>
+        <script src="~/lib/Popper/popper.min.js"></script>
+        <script src="~/lib/bootstrap-5.3.1-dist/js/bootstrap.js"></script>
+        <script src="~/lib/metisMenu/dist/jquery.metisMenu.js"></script>
+        <script src="~/lib/slimScroll/jquery.slimscroll.js"></script>
+        <script src="~/lib/pace/pace.js"></script>
+        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <script src="~/js/script.js" asp-append-version="true"></script>
+        <script src="~/lib/dataTables/datatables.min.js"></script>
+
+
+        <!-- Only for demo purpose -->
+        <script src="~/js/skin.config.js"></script>
+    </environment>
+    <environment names="Staging,Production">
+        <script src="~/lib/jquery/dist/jquery.min.js"></script>
+        <script src="~/lib/Popper/popper.min.js"></script>
+        <script src="~/lib/bootstrap-5.3.1-dist/js/bootstrap.min.js"></script>
+        <script src="~/lib/metisMenu/dist/jquery.metisMenu.js"></script>
+        <script src="~/lib/pace/pace.min.js"></script>
+        <script src="~/lib/slimScroll/jquery.slimscroll.min.js"></script>
+        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <script src="~/js/script.js" asp-append-version="true"></script>
+        <script src="~/lib/dataTables/datatables.min.js"></script>
+
+    </environment>
+
+
+
+@RenderSection("scripts", required: false)
+
+<script type="text/javascript">
+            
+
+            // http://stackoverflow.com/questions/6801656/maxlength-attribute-not-generating-client-side-validation-attributes
+            // Limitar la cantidad de caracteres
+            function LimitarCantidadCaracteres() {
+                $("input[data-val-length-max]").each(function (index, element) {
+                    var length = parseInt($(this).attr("data-val-length-max"));
+                    $(this).prop("maxlength", length);
+                });
+            }
+        //Activar popovers
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl)
+        })
+</script>
+
+</body>
+</html >

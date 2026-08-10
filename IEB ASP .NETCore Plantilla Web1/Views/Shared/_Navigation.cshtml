@@ -1,0 +1,89 @@
+﻿<style>
+    /* OVERRIDE: QUITAR EL BACKGROUND DE INSPINIA */
+    .nav-header {
+        background: none !important;
+    }
+
+    .navbar-default {
+        background-color: black !important;
+        color: white !important;
+        /*border-bottom: 0 !important;*/
+    }
+    /* OVERRIDE: QUITAR EL VERDE DE INSPINIA, POR EL COLOR PRINCIPAL DE LA APLICACIÓN */
+    .nav > li.active {
+        border-left-color: #F4010E;
+    }
+</style>
+
+<nav class="navbar-default navbar-static-side hidden-print" role="navigation">
+    <div class="sidebar-collapse">
+        <ul class="nav metismenu" id="side-menu">
+            <li class="nav-header text-white">
+                <div class="dropdown profile-element text-center">
+                    <span>
+                        @*<img alt="Logo" src="~/Images/IEB.png">*@
+                    </span>
+                    <h2>
+                        Plantilla IEB
+                    </h2>
+
+                </div>
+                <div class="logo-element">
+
+                </div>
+            </li>
+
+            @*MENÚ HOME*@
+            @{
+                var menuHomeActivo = Html.IsSelected(controller: "Home");
+            }
+            <li class="@menuHomeActivo">
+                <a href="@Url.Action("Main", "Home")">
+                    <i class="fa fa-home" style="font-size:28px"></i>
+                    <span class="nav-label">Inicio</span>
+                </a>
+            </li>
+
+        </ul>
+    </div>
+</nav>
+
+@*MENÚ PROYECCIONES*@
+
+@*<li >
+        <a href="#" aria-expanded="true">
+            <span class="nav-label">Proyecciones</span>
+            <span class="fa arrow"></span>
+        </a>
+
+        <ul class="nav nav-second-level collapse in bg-transparent" aria-expanded="true">
+            <li >
+                <a href="@Url.Action("MesActual", "ProyeccionPrecios")">
+                    <span class="nav-label">Mes actual</span>
+                </a>
+            </li>
+            <li >
+                <a href="@Url.Action("Historial", "ProyeccionPrecios")">
+                    <span class="nav-label">Historial</span>
+                </a>
+            </li>
+            <li >
+                <a href="@Url.Action("Parametros", "ProyeccionPrecios")">
+                    <span class="nav-label">Parámetros</span>
+                </a>
+            </li>
+        </ul>
+    </li>*@
+@*MENÚ APIS *@
+@*<li>
+        <hr style="border-bottom: 1px solid rgba(255,255,255,0.2) !important">
+
+        <a href="@IEB.ProyeccionPrecios.Website.Helpers.AppSettings.IEB_ProyeccionPrecios_API_URL" target="_blank">
+            <i class="fa fa-arrow-circle-o-right"></i>
+            <span class="nav-label">API Proyección Precios (Swagger)</span>
+        </a>
+        <a href="@IEB.ProyeccionPrecios.Website.Helpers.AppSettings.IEB_MDM_API_URL" target="_blank">
+            <i class="fa fa-arrow-circle-o-right"></i>
+            <span class="nav-label">API MDM (Swagger)</span>
+        </a>
+    </li>*@

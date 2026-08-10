@@ -1,0 +1,140 @@
+﻿
+
+<style>
+    /* OVERRIDE: TAMAÑO DEL ICONO DEL SANDUCHE */
+    .fa-bars {
+        font-size: 18px !important;
+    }
+
+    /* OVERRIDE: ALTO DE LA BARRA SUPERIOR */
+    .navbar-fixed-top {
+        background-color: black !important;
+        color: white !important;
+        height: 60px !important;
+        border-bottom: 0 !important;
+    }
+
+    /* TAMAÑO DEL LOGO DE LA APP */
+    .logoApp {
+        height: 24px;
+    }
+
+    /* MARGEN IZQUIERDO DEL TITULO DE LA APP */
+    .tituloApp {
+        margin-left: 4px !important;
+    }
+
+    /* OVERRIDE: QUITAR LOS PADDING Y EL ALTO MINIMO */
+    .nav.navbar-top-links a {
+        padding: 0px !important;
+        min-height: 0px !important;
+    }
+
+    /* TAMAÑO DEL LOGO DE LA IEB */
+    .logoIEB {
+        height: 36px;
+        width: 36px;
+    }
+
+    /*PADDING DEL TITULO DE LA APLICACION*/
+    .tituloAppWrapper {
+        padding-left: 80px !important;
+    }
+
+    /* OVERRIDE: TAMAÑO DEL MODAL */
+    #modal-ayuda .modal-dialog {
+        height: 90%;
+        max-width: 90%;
+    }
+        #modal-ayuda .modal-dialog .modal-content .modal-body {
+            overflow-y: auto;
+            height: 85%;
+            width: 100%;
+        }
+</style>
+
+<div class="row border-bottom">
+    <nav class="navbar navbar-fixed-top bg-dark text-white" role="navigation" style="margin-bottom: 0">
+        <div class="navbar-header h-100">
+            <a class="navbar-minimalize minimalize-styl-2 btn-link " href="#">
+                @*<i class="fa fa-bars"></i>*@
+                <img alt="IEB" src="~/Images/IEB.png" class="logoIEB">
+
+            </a>
+
+            <div class="tituloAppWrapper h-100 d-flex align-items-center">
+                @*<img alt="IEB" src="~/Images/LogoPP_Small.png" class="logoApp">*@
+                <h3 class="tituloApp m-0">Plantilla para Aplicaciones IEB</h3>
+            </div>
+        </div>
+
+
+        <ul class="nav navbar-top-links navbar-right">
+
+            <li>
+                <span class="m-r-xl text-muted">Usuario</span>
+            </li>
+            <li>
+                <span class="m-r-md text-muted">@DateTime.Now</span>
+            </li>
+
+            <li>
+                <a data-toggle="modal" data-target="#" role="button" class="d-flex m-r-sm">
+                    <i class='fa fa-question-circle'></i>
+                </a>
+            </li>
+            <li>
+                <a data-toggle="modal" data-target="#modal-apps" role="button" class="d-flex m-r-sm">
+                    <img alt="IEB" src="~/Images/WaffleIconIEB-White.png" class="logoApp">
+                </a>
+            </li>
+            <!--ICONO ESPACIO EN BLANCO-->
+            <li>
+                <a class="d-flex m-r-sm">
+                    <i class='icon-sign-blank'></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+
+<!-- MODAL: AYUDA -->
+<div id="modal-ayuda" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content h-100">
+            <div class="modal-header text-danger">
+                <div class="modal-title d-flex align-items-center">
+                    <i class='fa fa-question-circle m-r-sm'></i>
+                    <h2 class="m-0">AYUDA</h2>
+                </div>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--MODAL APLICACIONES IEB-->
+<div id="modal-apps" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content h-100">
+            <div class="modal-header text-danger">
+                <div class="modal-title d-flex align-items-center">
+                    <i class='fa fa-database' style="font-size:28px"></i>
+                    <h2 class="m-0"> &nbsp;&nbsp; Aplicaciones IEB</h2>
+                </div>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+            </div>
+        </div>
+    </div>
+</div>

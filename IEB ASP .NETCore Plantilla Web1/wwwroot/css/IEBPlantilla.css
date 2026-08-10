@@ -1,0 +1,11 @@
+﻿@media (min-width: 768px) {
+    .tituloAppWrapper {
+        padding-left: 180px !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .tituloAppWrapper {
+        padding-left: 0px !important;
+    }
+}
